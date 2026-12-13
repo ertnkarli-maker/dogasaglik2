@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d9488" id="themeColorMeta">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Doğa Sağlık &amp; Bakım Takip</title>
+<style>
+  :root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --vaccine: #6366f1;
+    --vaccine-bg: #eef2ff;
+    --doctor: #0284c7;
+    --doctor-bg: #e0f2fe;
+    --med: #e11d48;
+    --med-bg: #ffe4e6;
+    --growth: #d97706;
+    --growth-bg: #fef3c7;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --card-done: #f1f5f9;
+    --text: #0f172a;
+    --text-secondary: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    --chip-bg: #f1f5f9;
+    --chip-border: #e2e8f0;
+    --stat-active-bg: #f0fdfa;
+    --btn-bg: #ffffff;
+    --close-bg: #f1f5f9;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html {
+    overflow-x: clip;
+  }
+  body {
+    margin: 0;
+    overflow-x: clip;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    padding-bottom: 165px;
+    font-size: 14.5px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #fff;
+    padding: 11px 10px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .header-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+    flex: 1;
+  }
+  .logo-badge {
+    width: 32px;
+    height: 32px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .title-block {
+    min-width: 0;
+    flex: 1;
+  }
+  h1 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+  }
+  .subtitle {
+    font-size: 11px;
+    opacity: 0.92;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+  .header-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .blood-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(225, 29, 72, 0.88);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .sync-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    background: rgba(0,0,0,0.22);
+    padding: 2px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .header-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .age-pill {
+    background: rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+    letter-spacing: -0.2px;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.26);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    border-radius: 9px;
+    padding: 8px 11px;
+    min-width: 40px;
+    min-height: 36px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .icon-btn:active { background: rgba(255,255,255,0.45); }
+
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 12px 10px 4px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .stat-card {
+    background-color: var(--card);
+    border-radius: 12px;
+    padding: 9px 2px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    text-align: center;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .stat-card.active {
+    border-color: var(--primary);
+    background-color: var(--stat-active-bg);
+  }
+  .stat-num {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: -0.2px;
+  }
+  .c-vac { color: var(--vaccine); }
+  .c-doc { color: var(--doctor); }
+  .c-med { color: var(--med); }
+  .c-gro { color: var(--growth); }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 8px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab.active {
+    background-color: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .container {
+    padding: 4px 10px 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 8px;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .record-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    position: relative;
+  }
+  .record-card.done {
+    opacity: 0.78;
+    background-color: var(--card-done);
+  }
+  .record-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .badge-vaccine { background: var(--vaccine-bg); color: var(--vaccine); }
+  .badge-doctor { background: var(--doctor-bg); color: var(--doctor); }
+  .badge-med { background: var(--med-bg); color: var(--med); }
+  .badge-growth { background: var(--growth-bg); color: var(--growth); }
+
+  .status-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+  }
+  .st-upcoming { background: #fef3c7; color: #b45309; }
+  .st-done { background: #d1fae5; color: #047857; }
+  .st-overdue { background: #fee2e2; color: #b91c1c; }
+
+  .record-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 8px 0 5px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .record-card.done .record-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .record-datetime {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+  .growth-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 5px;
+  }
+  .g-pill {
+    background: var(--growth-bg);
+    color: var(--growth);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 9px;
+    border-radius: 9px;
+  }
+  .record-meta {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin: 3px 0;
+    line-height: 1.4;
+  }
+  .record-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border);
+  }
+  .btn-sm {
+    border: 1px solid var(--border);
+    background-color: var(--btn-bg);
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .btn-check {
+    background: #ecfdf5;
+    color: #059669;
+    border-color: #a7f3d0;
+  }
+  .btn-del {
+    color: #dc2626;
+    border-color: #fecaca;
+    background: #fef2f2;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 34px 16px;
+    color: var(--muted);
+    background-color: var(--card);
+    border-radius: 14px;
+    border: 1px dashed var(--border);
+  }
+  .empty-icon { font-size: 34px; margin-bottom: 8px; }
+
+  .fab {
+    position: fixed;
+    bottom: 72px;
+    right: 16px;
+    background-color: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 99px;
+    padding: 13px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(13, 148, 136, 0.38);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 30;
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    z-index: 50;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background-color: var(--card);
+    color: var(--text);
+    width: 100%;
+    max-width: 620px;
+    border-radius: 20px 20px 0 0;
+    padding: 18px 14px 22px;
+    max-height: 92vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  @media (min-width: 600px) {
+    .modal-backdrop { align-items: center; }
+    .modal { border-radius: 18px; }
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .modal-title { font-size: 17px; font-weight: 700; margin: 0; }
+  .close-btn {
+    background-color: var(--close-bg);
+    color: var(--text);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .type-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+  .type-opt {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 2px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    background-color: var(--card);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .type-opt.selected[data-type="vaccine"] { border-color: var(--vaccine); background: var(--vaccine-bg); color: var(--vaccine); }
+  .type-opt.selected[data-type="doctor"] { border-color: var(--doctor); background: var(--doctor-bg); color: var(--doctor); }
+  .type-opt.selected[data-type="med"] { border-color: var(--med); background: var(--med-bg); color: var(--med); }
+  .type-opt.selected[data-type="growth"] { border-color: var(--growth); background: var(--growth-bg); color: var(--growth); }
+
+  .form-group { margin-bottom: 12px; }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 11px;
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-family: inherit;
+    background-color: var(--input-bg);
+    color: var(--text);
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 7px;
+  }
+  .chip {
+    background-color: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-secondary);
+  }
+
+  .save-btn {
+    width: 100%;
+    background-color: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .backup-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .backup-btn {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background-color: var(--chip-bg);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+</style>
+<style id="darkOverrideStyle"></style>
+<script>
+  var DARK_CSS = [
+    ':root {',
+    '  --primary: #14b8a6 !important;',
+    '  --primary-dark: #0d9488 !important;',
+    '  --vaccine: #818cf8 !important;',
+    '  --vaccine-bg: rgba(99, 102, 241, 0.24) !important;',
+    '  --doctor: #38bdf8 !important;',
+    '  --doctor-bg: rgba(2, 132, 199, 0.24) !important;',
+    '  --med: #fb7185 !important;',
+    '  --med-bg: rgba(225, 29, 72, 0.24) !important;',
+    '  --growth: #fbbf24 !important;',
+    '  --growth-bg: rgba(245, 158, 11, 0.24) !important;',
+    '  --bg: #0b1120 !important;',
+    '  --card: #151e32 !important;',
+    '  --card-done: #101726 !important;',
+    '  --text: #f1f5f9 !important;',
+    '  --text-secondary: #cbd5e1 !important;',
+    '  --muted: #94a3b8 !important;',
+    '  --border: #26334d !important;',
+    '  --input-bg: #0f172a !important;',
+    '  --input-border: #334155 !important;',
+    '  --chip-bg: #1e293b !important;',
+    '  --chip-border: #334155 !important;',
+    '  --stat-active-bg: rgba(20, 184, 166, 0.20) !important;',
+    '  --btn-bg: #1e293b !important;',
+    '  --close-bg: #1e293b !important;',
+    '}',
+    'html, body { background-color: #0b1120 !important; color: #f1f5f9 !important; }',
+    'header { background: linear-gradient(135deg, #0f766e, #115e59) !important; }',
+    '.stat-card, .record-card, .modal, .empty-state, .type-opt { background-color: #151e32 !important; border-color: #26334d !important; color: #f1f5f9 !important; }',
+    '.record-card.done { background-color: #101726 !important; }',
+    '.tab { background-color: #151e32 !important; border-color: #26334d !important; color: #94a3b8 !important; }',
+    '.tab.active { background-color: #14b8a6 !important; color: #ffffff !important; border-color: #14b8a6 !important; }',
+    '.btn-sm { background-color: #1e293b !important; border-color: #334155 !important; color: #f1f5f9 !important; }',
+    '.btn-check { background-color: rgba(16, 185, 129, 0.2) !important; color: #34d399 !important; border-color: rgba(16, 185, 129, 0.4) !important; }',
+    '.btn-del { background-color: rgba(239, 68, 68, 0.2) !important; color: #f87171 !important; border-color: rgba(239, 68, 68, 0.4) !important; }',
+    '.st-upcoming { background-color: rgba(245, 158, 11, 0.24) !important; color: #fbbf24 !important; }',
+    '.st-done { background-color: rgba(16, 185, 129, 0.24) !important; color: #34d399 !important; }',
+    '.st-overdue { background-color: rgba(239, 68, 68, 0.26) !important; color: #f87171 !important; }',
+    'input, select, textarea { background-color: #0f172a !important; border-color: #334155 !important; color: #f1f5f9 !important; color-scheme: dark; }',
+    '.chip, .backup-btn, .close-btn { background-color: #1e293b !important; border-color: #334155 !important; color: #cbd5e1 !important; }'
+  ].join('\n');
+
+  function getSavedDark() {
+    try {
+      var v = window.localStorage.getItem('doga_saglik_dark_mode');
+      if (v === '1') return true;
+      if (v === '0') return false;
+    } catch (e) {}
+    return false;
+  }
+
+  window.__dogaDark = getSavedDark();
+
+  function applyDarkMode(dark) {
+    window.__dogaDark = !!dark;
+    var styleTag = document.getElementById('darkOverrideStyle');
+    if (styleTag) {
+      styleTag.textContent = dark ? DARK_CSS : '';
+    }
+    var btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.textContent = dark ? '☀️' : '🌙';
+    }
+    var meta = document.getElementById('themeColorMeta');
+    if (meta) {
+      meta.setAttribute('content', dark ? '#0f766e' : '#0d9488');
+    }
+    try {
+      window.localStorage.setItem('doga_saglik_dark_mode', dark ? '1' : '0');
+    } catch (e) {}
+  }
+
+  function handleThemeClick(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    applyDarkMode(!window.__dogaDark);
+    return false;
+  }
+
+  applyDarkMode(window.__dogaDark);
+</script>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-title">
+      <div class="logo-badge">🩺</div>
+      <div class="title-block">
+        <h1>Doğa Sağlık Takip</h1>
+        <div class="subtitle">Doğum: 20 Ekim 2026</div>
+        <div class="header-badges">
+          <span class="blood-badge">🩸 AB Rh Negatif</span>
+          <span class="sync-status" id="syncStatus">🟡 Bağlanıyor...</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" onclick="return handleThemeClick(event);" aria-label="Gece Gündüz Modu">🌙</button>
+        <button type="button" class="icon-btn" onclick="openBackupModal()">💾 Yedek</button>
+      </div>
+      <div class="age-pill" id="babyAgeBadge">👶 Doğa 54 Günlük</div>
+      <script>
+        (function() {
+          try {
+            applyDarkMode(!!window.__dogaDark);
+            var b = document.getElementById('babyAgeBadge');
+            var n = new Date();
+            var start = Date.UTC(2026, 9, 20);
+            var today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+            var days = Math.floor((today - start) / 86400000);
+            if (b && days >= 0) {
+              b.textContent = '👶 Doğa ' + days + ' Günlük';
+            }
+          } catch (e) {}
+        })();
+      </script>
+    </div>
+  </div>
+</header>
+
+<div class="summary-strip">
+  <div class="stat-card" id="card-vaccine" onclick="setFilter('vaccine')">
+    <div class="stat-num c-vac" id="count-vaccine">0</div>
+    <div class="stat-label">💉 Aşılar</div>
+  </div>
+  <div class="stat-card" id="card-doctor" onclick="setFilter('doctor')">
+    <div class="stat-num c-doc" id="count-doctor">0</div>
+    <div class="stat-label">🩺 Tarama</div>
+  </div>
+  <div class="stat-card" id="card-med" onclick="setFilter('med')">
+    <div class="stat-num c-med" id="count-med">0</div>
+    <div class="stat-label">💊 İlaçlar</div>
+  </div>
+  <div class="stat-card" id="card-growth" onclick="setFilter('growth')">
+    <div class="stat-num c-gro" id="count-growth">0</div>
+    <div class="stat-label">📏 Boy/Kg</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button type="button" class="tab active" data-filter="all" onclick="setFilter('all')">Tümü</button>
+  <button type="button" class="tab" data-filter="upcoming" onclick="setFilter('upcoming')">⏳ Bekleyenler</button>
+  <button type="button" class="tab" data-filter="vaccine" onclick="setFilter('vaccine')">💉 Aşı</button>
+  <button type="button" class="tab" data-filter="doctor" onclick="setFilter('doctor')">🩺 Rutin Tarama</button>
+  <button type="button" class="tab" data-filter="med" onclick="setFilter('med')">💊 İlaç / Damla</button>
+  <button type="button" class="tab" data-filter="growth" onclick="setFilter('growth')">📏 Boy / Kg</button>
+  <button type="button" class="tab" data-filter="done" onclick="setFilter('done')">✅ Tamamlanan</button>
+</div>
+
+<div class="container">
+  <div class="section-header">
+    <span class="section-title" id="listHeading">Tüm Kayıtlar</span>
+    <span style="font-size:12.5px;color:var(--muted)" id="totalInfo">0 kayıt</span>
+  </div>
+  <div id="recordsList"></div>
+</div>
+
+<button type="button" class="fab" onclick="openFormModal()">➕ Yeni Kayıt</button>
+
+<div class="modal-backdrop" id="formModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Yeni Kayıt Ekle</h2>
+      <button type="button" class="close-btn" onclick="closeFormModal()">×</button>
+    </div>
+
+    <div class="type-selector">
+      <div class="type-opt selected" data-type="vaccine" onclick="selectType('vaccine')">💉 Aşı</div>
+      <div class="type-opt" data-type="doctor" onclick="selectType('doctor')">🩺 Tarama</div>
+      <div class="type-opt" data-type="med" onclick="selectType('med')">💊 İlaç</div>
+      <div class="type-opt" data-type="growth" onclick="selectType('growth')">📏 Boy/Kg</div>
+    </div>
+
+    <form id="recordForm" onsubmit="saveRecord(event)">
+      <input type="hidden" id="editId">
+
+      <div class="form-group">
+        <label id="titleLabel">Aşı Adı *</label>
+        <input type="text" id="recTitle" required placeholder="Örn: Beyfortus (RSV) / 2. Ay Karma Aşı">
+        <div class="quick-chips" id="quickChips"></div>
+      </div>
+
+      <div class="row-3" id="growthFieldsGroup" style="display:none; margin-bottom:12px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Kilo (kg)</label>
+          <input type="number" step="0.01" id="recWeight" placeholder="Örn: 5.45">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Boy (cm)</label>
+          <input type="number" step="0.1" id="recHeight" placeholder="Örn: 58.5">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Baş Çev. (cm)</label>
+          <input type="number" step="0.1" id="recHead" placeholder="Örn: 39.0">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>Tarih *</label>
+          <input type="date" id="recDate" required>
+        </div>
+        <div class="form-group">
+          <label>Saat *</label>
+          <input type="time" id="recTime" required>
+        </div>
+      </div>
+
+      <div class="form-group" id="extraFieldGroup">
+        <label id="extraLabel">Doz / Uygulama Yeri</label>
+        <input type="text" id="recExtra" placeholder="Örn: 50 mg - Sağ bacak">
+      </div>
+
+      <div class="form-group" id="statusFieldGroup">
+        <label>Durum</label>
+        <select id="recStatus">
+          <option value="upcoming">⏳ Planlandı / Yapılacak</option>
+          <option value="done">✅ Yapıldı / Tamamlandı</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Notlar (Doktor yorumu, persentil, yan etki vb.)</label>
+        <textarea id="recNotes" rows="2" placeholder="İsteğe bağlı not ekleyin..."></textarea>
+      </div>
+
+      <button type="submit" class="save-btn">💾 Kaydet</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="backupModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Bulut &amp; Veri Yedekleme</h2>
+      <button type="button" class="close-btn" onclick="closeBackupModal()">×</button>
+    </div>
+    <div class="backup-box">
+      <button type="button" class="backup-btn" onclick="forceSyncNow()">🔄 Şimdi Bulutla Eşitle</button>
+      <button type="button" class="backup-btn" onclick="exportJSON()">⬇️ Yedeği İndir (JSON Dosyası)</button>
+      <button type="button" class="backup-btn" onclick="copyTextSummary()">📋 WhatsApp / Mesaj Özeti Olarak Kopyala</button>
+      <label class="backup-btn" style="display:block;">
+        ⬆️ Yedek Dosyası Yükle (.json)
+        <input type="file" accept=".json" style="display:none" onchange="importJSON(event)">
+      </label>
+    </div>
+  </div>
+</div>
+
+<script>
+  const FIREBASE_DB_URL = 'https://dogatakip-default-rtdb.europe-west1.firebasedatabase.app/doga_records.json';
+  const STORAGE_KEY = 'doga_saglik_takip_v1';
+
+  function safeGetStorage(key, fallback) {
+    try {
+      const v = window.localStorage.getItem(key);
+      return v !== null ? v : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function safeSetStorage(key, val) {
+    try {
+      window.localStorage.setItem(key, val);
+    } catch (e) {}
+  }
+
+  let records = [];
+  try {
+    records = JSON.parse(safeGetStorage(STORAGE_KEY, '[]'));
+    if (!Array.isArray(records)) records = [];
+  } catch (e) {
+    records = [];
+  }
+  let currentFilter = 'all';
+  let selectedType = 'vaccine';
+  let lastCloudHash = '';
+  let isSyncing = false;
+
+  const TYPE_CONFIG = {
+    vaccine: {
+      badge: '💉 Aşı',
+      badgeClass: 'badge-vaccine',
+      titleLabel: 'Aşı Adı *',
+      titlePlaceholder: 'Örn: Beyfortus (RSV) / 2. Ay Karma Aşı',
+      extraLabel: 'Doz / Enjeksiyon Yeri',
+      extraPlaceholder: 'Örn: 50 mg - Sağ bacak',
+      chips: ['Beyfortus (RSV)', 'Hepatit B', 'BCG (Verem)', '5li Karma', 'KPA (Pnömokok)', 'Rotavirüs', 'Menenjit (Bexsero)', 'Nimenrix']
+    },
+    doctor: {
+      badge: '🩺 Rutin Tarama',
+      badgeClass: 'badge-doctor',
+      titleLabel: 'Rutin Tarama / Branş Adı *',
+      titlePlaceholder: 'Örn: 2. Ay Rutin Tarama / Kalça USG',
+      extraLabel: 'Doktor / Hastane',
+      extraPlaceholder: 'Örn: Dr. Ahmet Bey - Özel Hastane',
+      chips: ['Rutin Gelişim Taraması', 'Kalça USG', 'Göz Taraması', 'İşitme Taraması', 'Aile Hekimi Takip']
+    },
+    med: {
+      badge: '💊 İlaç / Damla',
+      badgeClass: 'badge-med',
+      titleLabel: 'İlaç / Vitamin Adı *',
+      titlePlaceholder: 'Örn: D Vitamini (Devit-3) / Demir Damlası',
+      extraLabel: 'Doz / Kullanım Sıklığı',
+      extraPlaceholder: 'Örn: Günde 1 kez 3 damla',
+      chips: ['D Vitamini (3 damla)', 'Demir Damlası', 'Gaz Damlası (Sab Simplex)', 'Probiyotik Damla', 'Calpol (Ateş Düşürücü)']
+    },
+    growth: {
+      badge: '📏 Boy / Kg Ölçümü',
+      badgeClass: 'badge-growth',
+      titleLabel: 'Ölçüm Dönemi / Başlık *',
+      titlePlaceholder: 'Örn: 2. Ay Gelişim Ölçümü',
+      extraLabel: 'Ölçüm Yeri (Hastane / Ev Tartısı)',
+      extraPlaceholder: 'Örn: Çocuk Doktoru Muayenesi',
+      chips: ['1. Ay Ölçümü', '2. Ay Ölçümü', '3. Ay Ölçümü', '4. Ay Ölçümü', '6. Ay Ölçümü', 'Ev Tartısı Kontrolü']
+    }
+  };
+
+  function setSyncBadge(text) {
+    const el = document.getElementById('syncStatus');
+    if (el && el.textContent !== text) el.textContent = text;
+  }
+
+  async function pushToCloud(dataList) {
+    try {
+      setSyncBadge('🔄 Kaydediliyor...');
+      const res = await fetch(FIREBASE_DB_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dataList)
+      });
+      if (!res.ok) {
+        setSyncBadge(res.status === 401 || res.status === 403 ? '🔴 İzin Yok (Rules)' : '🔴 Hata ' + res.status);
+        return;
+      }
+      lastCloudHash = JSON.stringify(dataList);
+      setSyncBadge('🟢 Bulut Bağlı');
+    } catch (err) {
+      setSyncBadge('🔴 Çevrimdışı');
+    }
+  }
+
+  async function pullFromCloud(isInitial = false) {
+    if (isSyncing) return;
+    isSyncing = true;
+    try {
+      const res = await fetch(FIREBASE_DB_URL + '?t=' + Date.now());
+      if (!res.ok) {
+        setSyncBadge(res.status === 401 || res.status === 403 ? '🔴 İzin Yok (Rules)' : '🔴 Hata ' + res.status);
+        return;
+      }
+      const data = await res.json();
+
+      if (data === null) {
+        if (isInitial && records.length > 0) {
+          await pushToCloud(records);
+        } else {
+          setSyncBadge('🟢 Bulut Bağlı');
+        }
+      } else {
+        const cloudArray = Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean);
+        const newHash = JSON.stringify(cloudArray);
+        if (newHash !== lastCloudHash) {
+          records = cloudArray;
+          lastCloudHash = newHash;
+          safeSetStorage(STORAGE_KEY, newHash);
+          render();
+        }
+        setSyncBadge('🟢 Bulut Bağlı');
+      }
+    } catch (err) {
+      setSyncBadge('🔴 Yerel Mod');
+    } finally {
+      isSyncing = false;
+    }
+  }
+
+  async function forceSyncNow() {
+    closeBackupModal();
+    setSyncBadge('🔄 Eşitleniyor...');
+    await pullFromCloud(true);
+    alert('Bulut senkronizasyonu tamamlandı!');
+  }
+
+  function updateBabyAge() {
+    const badge = document.getElementById('babyAgeBadge');
+    if (!badge) return;
+    const now = new Date();
+    const birthUTC = Date.UTC(2026, 9, 20);
+    const todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.floor((todayUTC - birthUTC) / 86400000);
+    const nextText = diffDays >= 0 ? ('👶 Doğa ' + diffDays + ' Günlük') : '👶 20 Ekim 2026';
+    if (badge.textContent !== nextText) badge.textContent = nextText;
+  }
+
+  function saveAll() {
+    safeSetStorage(STORAGE_KEY, JSON.stringify(records));
+    render();
+    pushToCloud(records);
+  }
+
+  function setFilter(filter) {
+    currentFilter = filter;
+    document.querySelectorAll('.tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.filter === filter);
+    });
+    document.querySelectorAll('.stat-card').forEach(c => c.classList.remove('active'));
+    if (['vaccine', 'doctor', 'med', 'growth'].includes(filter)) {
+      document.getElementById('card-' + filter).classList.add('active');
+    }
+    const labels = {
+      all: 'Tüm Kayıtlar',
+      upcoming: 'Bekleyen / Planlanan Kayıtlar',
+      vaccine: 'Aşı Takvimi ve Kayıtları',
+      doctor: 'Rutin Tarama Kayıtları',
+      med: 'İlaç ve Vitamin Takibi',
+      growth: 'Boy, Kilo ve Baş Çevresi Takibi',
+      done: 'Tamamlanan Kayıtlar'
+    };
+    document.getElementById('listHeading').textContent = labels[filter] || 'Kayıtlar';
+    render();
+  }
+
+  function selectType(type) {
+    selectedType = type;
+    document.querySelectorAll('.type-opt').forEach(el => {
+      el.classList.toggle('selected', el.dataset.type === type);
+    });
+    const cfg = TYPE_CONFIG[type];
+    document.getElementById('titleLabel').textContent = cfg.titleLabel;
+    document.getElementById('recTitle').placeholder = cfg.titlePlaceholder;
+    document.getElementById('extraLabel').textContent = cfg.extraLabel;
+    document.getElementById('recExtra').placeholder = cfg.extraPlaceholder;
+
+    const growthGroup = document.getElementById('growthFieldsGroup');
+    growthGroup.style.display = type === 'growth' ? 'grid' : 'none';
+
+    if (type === 'growth' && !document.getElementById('editId').value) {
+      document.getElementById('recStatus').value = 'done';
+    } else if (!document.getElementById('editId').value) {
+      document.getElementById('recStatus').value = 'upcoming';
+    }
+
+    const chipsBox = document.getElementById('quickChips');
+    chipsBox.innerHTML = '';
+    cfg.chips.forEach(c => {
+      const span = document.createElement('span');
+      span.className = 'chip';
+      span.textContent = c;
+      span.onclick = () => { document.getElementById('recTitle').value = c; };
+      chipsBox.appendChild(span);
+    });
+  }
+
+  function openFormModal(record = null) {
+    document.getElementById('formModal').classList.add('open');
+    if (record) {
+      document.getElementById('modalTitle').textContent = 'Kaydı Düzenle';
+      document.getElementById('editId').value = record.id;
+      selectType(record.type);
+      document.getElementById('recTitle').value = record.title;
+      document.getElementById('recDate').value = record.date;
+      document.getElementById('recTime').value = record.time;
+      document.getElementById('recExtra').value = record.extra || '';
+      document.getElementById('recStatus').value = record.status;
+      document.getElementById('recNotes').value = record.notes || '';
+      document.getElementById('recWeight').value = record.weight || '';
+      document.getElementById('recHeight').value = record.height || '';
+      document.getElementById('recHead').value = record.head || '';
+    } else {
+      document.getElementById('modalTitle').textContent = 'Yeni Kayıt Ekle';
+      document.getElementById('editId').value = '';
+      document.getElementById('recordForm').reset();
+      const defaultType = ['vaccine', 'doctor', 'med', 'growth'].includes(currentFilter) ? currentFilter : 'vaccine';
+      selectType(defaultType);
+      const now = new Date();
+      const tzOffset = now.getTimezoneOffset() * 60000;
+      const localISO = new Date(now - tzOffset).toISOString();
+      document.getElementById('recDate').value = localISO.split('T')[0];
+      document.getElementById('recTime').value = localISO.slice(11, 16);
+      document.getElementById('recStatus').value = defaultType === 'growth' ? 'done' : 'upcoming';
+    }
+  }
+
+  function closeFormModal() {
+    document.getElementById('formModal').classList.remove('open');
+  }
+
+  function saveRecord(e) {
+    e.preventDefault();
+    const id = document.getElementById('editId').value;
+    const item = {
+      id: id || Date.now().toString(),
+      type: selectedType,
+      title: document.getElementById('recTitle').value.trim(),
+      date: document.getElementById('recDate').value,
+      time: document.getElementById('recTime').value,
+      extra: document.getElementById('recExtra').value.trim(),
+      status: document.getElementById('recStatus').value,
+      notes: document.getElementById('recNotes').value.trim(),
+      weight: selectedType === 'growth' ? document.getElementById('recWeight').value.trim() : '',
+      height: selectedType === 'growth' ? document.getElementById('recHeight').value.trim() : '',
+      head: selectedType === 'growth' ? document.getElementById('recHead').value.trim() : ''
+    };
+
+    if (id) {
+      const idx = records.findIndex(r => r.id === id);
+      if (idx !== -1) records[idx] = item;
+    } else {
+      records.push(item);
+    }
+    closeFormModal();
+    saveAll();
+  }
+
+  function toggleStatus(id) {
+    const rec = records.find(r => r.id === id);
+    if (rec) {
+      rec.status = rec.status === 'done' ? 'upcoming' : 'done';
+      saveAll();
+    }
+  }
+
+  function editRecordById(id) {
+    const rec = records.find(r => r.id === id);
+    if (rec) openFormModal(rec);
+  }
+
+  function deleteRecord(id) {
+    if (confirm('Bu kaydı silmek istediğinize emin misiniz?')) {
+      records = records.filter(r => r.id !== id);
+      saveAll();
+    }
+  }
+
+  function formatDateTR(dateStr) {
+    if (!dateStr) return '';
+    const [y, m, d] = dateStr.split('-');
+    const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+    return `${parseInt(d, 10)} ${months[parseInt(m, 10) - 1]} ${y}`;
+  }
+
+  function render() {
+    document.getElementById('count-vaccine').textContent = records.filter(r => r.type === 'vaccine').length;
+    document.getElementById('count-doctor').textContent = records.filter(r => r.type === 'doctor').length;
+    document.getElementById('count-med').textContent = records.filter(r => r.type === 'med').length;
+    document.getElementById('count-growth').textContent = records.filter(r => r.type === 'growth').length;
+
+    let filtered = records.filter(r => {
+      if (currentFilter === 'all') return true;
+      if (currentFilter === 'upcoming') return r.status === 'upcoming';
+      if (currentFilter === 'done') return r.status === 'done';
+      return r.type === currentFilter;
+    });
+
+    filtered.sort((a, b) => {
+      if (currentFilter === 'growth') {
+        const dtA = `${a.date}T${a.time || '00:00'}`;
+        const dtB = `${b.date}T${b.time || '00:00'}`;
+        return dtB.localeCompare(dtA);
+      }
+      if (a.status !== b.status) return a.status === 'upcoming' ? -1 : 1;
+      const dtA = `${a.date}T${a.time || '00:00'}`;
+      const dtB = `${b.date}T${b.time || '00:00'}`;
+      return a.status === 'upcoming' ? dtA.localeCompare(dtB) : dtB.localeCompare(dtA);
+    });
+
+    document.getElementById('totalInfo').textContent = `${filtered.length} kayıt`;
+    const listEl = document.getElementById('recordsList');
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">📋</div>
+          <div style="font-weight:700;font-size:15.5px;color:var(--text);margin-bottom:5px;">Henüz kayıt bulunmuyor</div>
+          <div style="font-size:13.5px;">Sağ alttaki <b>+ Yeni Kayıt</b> butonuna dokunarak aşı, rutin tarama, ilaç veya Boy/Kg ölçümü ekleyebilirsiniz.</div>
+        </div>`;
+      return;
+    }
+
+    const now = new Date();
+    const tzOffset = now.getTimezoneOffset() * 60000;
+    const nowISO = new Date(now - tzOffset).toISOString().slice(0, 16);
+
+    listEl.innerHTML = filtered.map(r => {
+      const cfg = TYPE_CONFIG[r.type] || TYPE_CONFIG.vaccine;
+      const isDone = r.status === 'done';
+      const isGrowth = r.type === 'growth';
+      const recISO = `${r.date}T${r.time || '00:00'}`;
+      const isOverdue = !isDone && recISO < nowISO;
+
+      let statusHtml = '<span class="status-pill st-upcoming">⏳ Bekliyor</span>';
+      if (isGrowth) statusHtml = '<span class="status-pill st-done">📏 Ölçüm</span>';
+      else if (isDone) statusHtml = '<span class="status-pill st-done">✅ Tamamlandı</span>';
+      else if (isOverdue) statusHtml = '<span class="status-pill st-overdue">⚠️ Tarihi Geçti</span>';
+
+      let growthHtml = '';
+      if (isGrowth && (r.weight || r.height || r.head)) {
+        growthHtml = '<div class="growth-pills">';
+        if (r.weight) growthHtml += `<span class="g-pill">⚖️ ${escapeHtml(r.weight)} kg</span>`;
+        if (r.height) growthHtml += `<span class="g-pill">📏 ${escapeHtml(r.height)} cm</span>`;
+        if (r.head) growthHtml += `<span class="g-pill">👶 Baş: ${escapeHtml(r.head)} cm</span>`;
+        growthHtml += '</div>';
+      }
+
+      return `
+        <div class="record-card ${isDone && !isGrowth ? 'done' : ''}">
+          <div class="record-top">
+            <span class="badge ${cfg.badgeClass}">${cfg.badge}</span>
+            ${statusHtml}
+          </div>
+          <div class="record-title">${escapeHtml(r.title)}</div>
+          <div class="record-datetime">📅 ${formatDateTR(r.date)} &nbsp;•&nbsp; ⏰ ${escapeHtml(r.time)}</div>
+          ${growthHtml}
+          ${r.extra ? `<div class="record-meta"><b>Detay:</b> ${escapeHtml(r.extra)}</div>` : ''}
+          ${r.notes ? `<div class="record-meta"><b>Not:</b> ${escapeHtml(r.notes)}</div>` : ''}
+          <div class="record-actions">
+            ${!isGrowth ? `<button type="button" class="btn-sm btn-check" onclick="toggleStatus('${r.id}')">${isDone ? '↩️ Geri Al' : '✅ Yapıldı'}</button>` : ''}
+            <button type="button" class="btn-sm" onclick="editRecordById('${r.id}')">✏️ Düzenle</button>
+            <button type="button" class="btn-sm btn-del" onclick="deleteRecord('${r.id}')">🗑️</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function openBackupModal() { document.getElementById('backupModal').classList.add('open'); }
+  function closeBackupModal() { document.getElementById('backupModal').classList.remove('open'); }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `doga-saglik-yedek-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importJSON(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (Array.isArray(data)) {
+          records = data;
+          saveAll();
+          closeBackupModal();
+          alert('Yedek başarıyla yüklendi ve buluta aktarıldı!');
+        } else {
+          alert('Geçersiz yedek dosyası.');
+        }
+      } catch (err) {
+        alert('Dosya okunamadı.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function copyTextSummary() {
+    if (records.length === 0) {
+      alert('Kopyalanacak kayıt yok.');
+      return;
+    }
+    const lines = ['🩺 DOĞA SAĞLIK & BAKIM ÖZETİ (Kan Grubu: AB Rh Negatif)\n'];
+    records.forEach(r => {
+      const icon = r.type === 'vaccine' ? '💉' : r.type === 'doctor' ? '🩺' : r.type === 'growth' ? '📏' : '💊';
+      const st = r.type === 'growth' ? '[Ölçüm]' : (r.status === 'done' ? '[Tamamlandı]' : '[Planlandı]');
+      lines.push(`${icon} ${r.title} ${st}`);
+      lines.push(`   📅 ${formatDateTR(r.date)} ⏰ ${r.time}${r.extra ? ' | ' + r.extra : ''}`);
+      if (r.type === 'growth') {
+        const parts = [];
+        if (r.weight) parts.push(`Kilo: ${r.weight} kg`);
+        if (r.height) parts.push(`Boy: ${r.height} cm`);
+        if (r.head) parts.push(`Baş: ${r.head} cm`);
+        if (parts.length) lines.push(`   📊 ${parts.join(' • ')}`);
+      }
+      if (r.notes) lines.push(`   📝 ${r.notes}`);
+    });
+    navigator.clipboard.writeText(lines.join('\n')).then(() => {
+      alert('Özet panoya kopyalandı!');
+    });
+  }
+
+  updateBabyAge();
+  window.addEventListener('DOMContentLoaded', () => {
+    updateBabyAge();
+    applyDarkMode(!!window.__dogaDark);
+  });
+  window.addEventListener('load', updateBabyAge);
+  window.addEventListener('pageshow', updateBabyAge);
+  render();
+  pullFromCloud(true);
+  setInterval(() => {
+    updateBabyAge();
+    pullFromCloud(false);
+  }, 4000);
+</script>
+</body>
+</html>
