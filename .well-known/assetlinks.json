@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.ertnkarli_maker.twa",
+        "sha256_cert_fingerprints": ["93:AC:C4:C1:B9:B1:2E:A0:85:B7:DA:A1:96:AE:81:8F:4C:EE:0A:F9:B0:E1:C3:71:B7:13:32:A4:88:2D:D5:43"]
+      }
+    }]
